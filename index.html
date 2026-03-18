@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CS2 | Кейсы и контейнеры</title>
+    <!-- Подключаем шрифты -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800;900&family=Rajdhani:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome для иконок -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background: linear-gradient(135deg, #0a0f1a 0%, #0d1322 100%);
+            color: #fff;
+            line-height: 1.6;
+        }
+
+        /* Навигация */
+        .navbar {
+            position: sticky;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 15, 26, 0.95);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(255, 176, 24, 0.3);
+            z-index: 1000;
+            padding: 1rem 0;
+        }
+
+        .nav-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #ffb018;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .logo i {
+            font-size: 2rem;
+            filter: drop-shadow(0 0 10px #ffb018);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+            padding: 8px 20px;
+            border-radius: 30px;
+            border: 1px solid transparent;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            border-color: #ffb018;
+            background: rgba(255, 176, 24, 0.1);
+            box-shadow: 0 0 20px rgba(255, 176, 24, 0.3);
+        }
+
+        /* Hero секция */
+        .cases-hero {
+            height: 50vh;
+            background: linear-gradient(135deg, #0b101c, #121b2b);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 3px solid #ffb018;
+        }
+
+        .cases-hero::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 30% 50%, rgba(255,176,24,0.1) 0%, transparent 50%);
+        }
+
+        .cases-hero h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 5rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            background: linear-gradient(135deg, #fff, #ffb018, #ff3b9c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+            filter: drop-shadow(0 0 30px rgba(255,176,24,0.5));
+        }
+
+        .cases-hero p {
+            font-size: 1.3rem;
+            color: #ccc;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Основной контейнер */
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 60px 30px;
+        }
+
+        /* Статистика */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+
+        .stat-card {
+            background: rgba(20, 30, 45, 0.6);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 176, 24, 0.2);
+            border-radius: 30px;
+            padding: 30px;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .stat-card:hover {
+            border-color: #ffb018;
+            transform: translateY(-5px);
+            box-shadow: 0 0 30px rgba(255,176,24,0.2);
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 800;
+            color: #ffb018;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            color: #aaa;
+            font-size: 1rem;
+        }
+
+        /* Заголовки секций */
+        .section-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .section-title i {
+            color: #ffb018;
+            font-size: 2rem;
+            filter: drop-shadow(0 0 10px #ffb018);
+        }
+
+        .section-title::after {
+            content: '';
+            flex: 1;
+            height: 2px;
+            background: linear-gradient(90deg, #ffb018, transparent);
+            margin-left: 20px;
+        }
+
+        /* Фильтр кейсов */
+        .case-filter {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background: rgba(30, 40, 60, 0.6);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 176, 24, 0.2);
+            color: #aaa;
+            padding: 12px 28px;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .filter-btn:hover {
+            background: rgba(255, 176, 24, 0.1);
+            color: #fff;
+            border-color: #ffb018;
+        }
+
+        .filter-btn.active {
+            background: #ffb018;
+            color: #000;
+            border-color: #ffb018;
+        }
+
+        /* Сетка кейсов */
+        .cases-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .case-card {
+            background: rgba(20, 28, 40, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 176, 24, 0.2);
+            border-radius: 30px;
+            overflow: hidden;
+            transition: 0.4s;
+        }
+
+        .case-card:hover {
+            transform: translateY(-10px);
+            border-color: #ffb018;
+            box-shadow: 0 20px 40px rgba(255, 176, 24, 0.3);
+        }
+
+        .case-header {
+            height: 200px;
+            background: linear-gradient(145deg, #1e2a3a, #121b28);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .case-header::before {
+            content: '';
+            position: absolute;
+            width: 150%;
+            height: 150%;
+            background: radial-gradient(circle at 50% 50%, rgba(255,176,24,0.2), transparent 70%);
+            animation: rotate 10s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .case-icon {
+            font-size: 5rem;
+            color: #ffb018;
+            filter: drop-shadow(0 0 20px #ffb018);
+            position: relative;
+            z-index: 2;
+        }
+
+        .case-info {
+            padding: 25px;
+        }
+
+        .case-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: #fff;
+        }
+
+        .case-name span {
+            color: #ffb018;
+            font-size: 0.9rem;
+            background: rgba(255,176,24,0.2);
+            padding: 3px 10px;
+            border-radius: 20px;
+            margin-left: 10px;
+        }
+
+        .case-details {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+            color: #aaa;
+        }
+
+        .case-details i {
+            color: #ffb018;
+            margin-right: 5px;
+        }
+
+        .knife-chance {
+            background: rgba(255, 176, 24, 0.1);
+            border-left: 4px solid #ffb018;
+            padding: 10px 15px;
+            margin: 15px 0;
+            border-radius: 10px;
+        }
+
+        .knife-chance .chance-value {
+            color: #ffb018;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .case-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 15px;
+        }
+
+        .case-price {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #ffb018;
+        }
+
+        .case-price i {
+            font-size: 0.9rem;
+            margin-right: 5px;
+        }
+
+        .case-btn {
+            background: transparent;
+            border: 2px solid #ffb018;
+            color: #ffb018;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .case-btn:hover {
+            background: #ffb018;
+            color: #000;
+            box-shadow: 0 0 20px #ffb018;
+        }
+
+        /* Таблица редких предметов */
+        .rarity-table {
+            background: rgba(20, 28, 40, 0.7);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            padding: 30px;
+            margin: 50px 0;
+            border: 1px solid rgba(255, 176, 24, 0.2);
+        }
+
+        .rarity-row {
+            display: flex;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #253040;
+        }
+
+        .rarity-row:last-child {
+            border-bottom: none;
+        }
+
+        .rarity-color {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            margin-right: 15px;
+        }
+
+        .rarity-name {
+            flex: 1;
+            font-weight: 600;
+        }
+
+        .rarity-chance {
+            color: #ffb018;
+            font-weight: 600;
+        }
+
+        .covert { background: #eb4b4b; box-shadow: 0 0 10px #eb4b4b; }
+        .classified { background: #d32ce6; box-shadow: 0 0 10px #d32ce6; }
+        .restricted { background: #4b69ff; box-shadow: 0 0 10px #4b69ff; }
+        .mil-spec { background: #4b7d7d; box-shadow: 0 0 10px #4b7d7d; }
+        .industrial { background: #5a5a5a; box-shadow: 0 0 10px #5a5a5a; }
+        .consumer { background: #b0b0b0; box-shadow: 0 0 10px #b0b0b0; }
+        .knife { background: #ffd700; box-shadow: 0 0 10px #ffd700; }
+
+        /* Популярные ножи из кейсов */
+        .knives-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 25px;
+            margin: 40px 0;
+        }
+
+        .knife-card {
+            background: rgba(20, 28, 40, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 176, 24, 0.2);
+            border-radius: 20px;
+            padding: 25px;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .knife-card:hover {
+            border-color: #ffd700;
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.3);
+            transform: scale(1.05);
+        }
+
+        .knife-icon {
+            font-size: 3.5rem;
+            color: #ffd700;
+            filter: drop-shadow(0 0 15px #ffd700);
+            margin-bottom: 15px;
+        }
+
+        .knife-name {
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .knife-case {
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+
+        /* Симулятор открытия */
+        .simulator-section {
+            background: rgba(10, 15, 25, 0.8);
+            backdrop-filter: blur(15px);
+            border-radius: 40px;
+            padding: 40px;
+            margin: 60px 0;
+            border: 1px solid #ffb01833;
+            text-align: center;
+        }
+
+        .simulator-box {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .case-preview {
+            width: 200px;
+            height: 200px;
+            margin: 30px auto;
+            background: linear-gradient(145deg, #2a3a50, #1a2535);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            color: #ffb018;
+            border: 3px solid #ffb018;
+            box-shadow: 0 0 50px #ffb018;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 50px #ffb018; }
+            50% { box-shadow: 0 0 80px #ffb018; }
+        }
+
+        .open-btn {
+            background: linear-gradient(45deg, #ffb018, #ff3b9c);
+            border: none;
+            color: #fff;
+            font-size: 1.5rem;
+            font-weight: 700;
+            padding: 20px 50px;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            box-shadow: 0 0 30px #ffb018;
+        }
+
+        .open-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 50px #ffb018;
+        }
+
+        .result-area {
+            margin-top: 30px;
+            padding: 20px;
+            background: rgba(0,0,0,0.3);
+            border-radius: 20px;
+            min-height: 100px;
+            font-size: 1.2rem;
+            border: 1px dashed #ffb018;
+        }
+
+        /* Подвал */
+        footer {
+            background: #070a10;
+            border-top: 1px solid #ffb01833;
+            padding: 50px 30px 30px;
+            margin-top: 60px;
+        }
+
+        .footer-content {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+        }
+
+        .footer-col h3 {
+            color: #ffb018;
+            margin-bottom: 20px;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col li {
+            margin-bottom: 12px;
+        }
+
+        .footer-col a {
+            color: #999;
+            text-decoration: none;
+        }
+
+        .footer-col a:hover {
+            color: #ffb018;
+        }
+
+        .copyright {
+            text-align: center;
+            margin-top: 50px;
+            padding-top: 30px;
+            border-top: 1px solid #1f2735;
+            color: #777;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            .cases-hero h1 {
+                font-size: 2.5rem;
+            }
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Навигация -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fa-solid fa-crosshairs"></i> CASE<span style="color:#fff;">CS2</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#cases" class="active">Кейсы</a></li>
+                <li><a href="#knives">Ножи</a></li>
+                <li><a href="#rarity">Редкость</a></li>
+                <li><a href="#simulator">Симулятор</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero секция -->
+    <section class="cases-hero">
+        <div>
+            <h1>КОНТЕЙНЕРЫ CS2</h1>
+            <p>Кейсы, наборы, капсулы — всё о луте. Шансы выпадения ножей и редких скинов.</p>
+        </div>
+    </section>
+
+    <div class="container">
+
+        <!-- Статистика -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number">42</div>
+                <div class="stat-label">активных кейса</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">0.26%</div>
+                <div class="stat-label">шанс на нож</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">29</div>
+                <div class="stat-label">редких коллекций</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">150₽</div>
+                <div class="stat-label">средняя цена ключа</div>
+            </div>
+        </div>
+
+        <!-- Фильтр кейсов -->
+        <div class="case-filter">
+            <button class="filter-btn active" onclick="filterCases('all')">Все кейсы</button>
+            <button class="filter-btn" onclick="filterCases('knife')">С ножами</button>
+            <button class="filter-btn" onclick="filterCases('glove')">С перчатками</button>
+            <button class="filter-btn" onclick="filterCases('rare')">Редкие</button>
+            <button class="filter-btn" onclick="filterCases('new')">Новые 2025</button>
+        </div>
+
+        <!-- Сетка кейсов -->
+        <div class="cases-grid" id="casesContainer">
+            <!-- Operation Riptide Case -->
+            <div class="case-card" data-category="knife new">
+                <div class="case-header">
+                    <i class="fa-solid fa-box-open case-icon"></i>
+                </div>
+                <div class="case-info">
+                    <div class="case-name">Operation Riptide Case <span>2025</span></div>
+                    <div class="case-details">
+                        <span><i class="fa-regular fa-calendar"></i> Сентябрь 2025</span>
+                        <span><i class="fa-regular fa-gem"></i> 17 скинов</span>
+                    </div>
+                    <div class="knife-chance">
+                        <i class="fa-solid fa-kitchen-set"></i> Шанс ножа: <span class="chance-value">~0.26%</span>
+                    </div>
+                    <div class="case-footer">
+                        <div class="case-price"><i class="fa-solid fa-ruble-sign"></i> 180</div>
+                        <button class="case-btn">В коллекции</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dreams & Nightmares Case -->
+            <div class="case-card" data-category="knife">
+                <div class="case-header">
+                    <i class="fa-solid fa-box-open case-icon"></i>
+                </div>
+                <div class="case-info">
+                    <div class="case-name">Dreams & Nightmares <span>2024</span></div>
+                    <div class="case-details">
+                        <span><i class="fa-regular fa-calendar"></i> Январь 2024</span>
+                        <span><i class="fa-regular fa-gem"></i> 17 скинов</span>
+                    </div>
+                    <div class="knife-chance">
+                        <i class="fa-solid fa-kitchen-set"></i> Шанс ножа: <span class="chance-value">~0.26%</span>
+                    </div>
+                    <div class="case-footer">
+                        <div class="case-price"><i class="fa-solid fa-ruble-sign"></i> 210</div>
+                        <button class="case-btn">В коллекции</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recoil Case -->
+            <div class="case-card" data-category="knife new">
+                <div class="case-header">
+                    <i class="fa-solid fa-box-open case-icon"></i>
+                </div>
+                <div class="case-info">
+                    <div class="case-name">Recoil Case <span>2025</span></div>
+                    <div class="case-details">
+                        <span><i class="fa-regular fa-calendar"></i> Март 2025</span>
+                        <span><i class="fa-regular fa-gem"></i> 17 скинов</span>
+                    </div>
+                    <div class="knife-chance">
+                        <i class="fa-solid fa-kitchen-set"></i> Шанс ножа: <span class="chance-value">~0.26%</span>
+                    </div>
+                    <div class="case-footer">
+                        <div class="case-price"><i class="fa-solid fa-ruble-sign"></i> 150</div>
+                        <button class="case-btn">В коллекции</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Fracture Case -->
+            <div class="case-card" data-category="knife">
+                <div class="case-header">
+                    <i class="fa-solid fa-box-open case-icon"></i>
+                </div>
+                <div class="case-info">
+                    <div class="case-name">Fracture Case <span>2023</span></div>
+                    <div class="case-details">
+                        <span><i class="fa-regular fa-calendar"></i> 2023</span>
+                        <span><i class="fa-regular fa-gem"></i> 17 скинов</span>
+                    </div>
+                    <div class="knife-chance">
+                        <i class="fa-solid fa-kitchen-set"></i> Шанс ножа: <span class="chance-value">~0.26%</span>
+                    </div>
+                    <div class="case-footer">
+                        <div class="case-price"><i class="fa-solid fa-ruble-sign"></i> 190</div>
+                        <button class="case-btn">В коллекции</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Prisma 2 Case -->
+            <div class="case-card" data-category="knife">
+                <div class="case-header">
+                    <i class="fa-solid fa-box-open case-icon"></i>
+                </div>
+                <div class="case-info">
+                    <div class="case-name">Prisma 2 Case <span>2022</span></div>
+                    <div class="case-details">
+                        <span><i class="fa-regular fa-calendar"></i> 2022</span>
+                        <span><i class="fa-regular fa-gem"></i> 17 скинов</span>
+                    </div>
+                    <div class="knife-chance">
+                        <i class="fa-solid fa-kitchen-set"></i> Шанс ножа: <span class="chance-value">~0.26%</span>
+                    </div>
+                    <div class="case-footer">
+                        <div class="case-price"><i class="fa-solid fa-ruble-sign"></i> 220</div>
+                        <button class="case-btn">В коллекции</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CS20 Case -->
+            <div class="case-card" data-category="knife rare">
+                <div class="case-header">
+                    <i class="fa-solid fa-box-open case-icon"></i>
+                </div>
+                <div class="case-info">
+                    <div class="case-name">CS20 Case <span>Юбилейный</span></div>
+                    <div class="case-details">
+                        <span><i class="fa-regular fa-calendar"></i> 2020</span>
+                        <span><i class="fa-regular fa-gem"></i> 20-летие</span>
+                    </div>
+                    <div class="knife-chance">
+                        <i class="fa-solid fa-kitchen-set"></i> Шанс ножа: <span class="chance-value">~0.26%</span>
+                    </div>
+                    <div class="case-footer">
+                        <div class="case-price"><i class="fa-solid fa-ruble-sign"></i> 450</div>
+                        <button class="case-btn">Винтаж</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Spectrum 2 Case -->
+            <div class="case-card" data-category="knife">
+                <div class="case-header">
+                    <i class="fa-solid fa-box-open case-icon"></i>
+                </div>
+                <div class="case-info">
+                    <div class="case-name">Spectrum 2 Case <span>2018</span></div>
+                    <div class="case-details">
+                        <span><i class="fa-regular fa-calendar"></i> 2018</span>
+                        <span><i class="fa-regular fa-gem"></i> 17 скинов</span>
+                    </div>
+                    <div class="knife-chance">
+                        <i class="fa-solid fa-kitchen-set"></i> Шанс ножа: <span class="chance-value">~0.26%</span>
+                    </div>
+                    <div class="case-footer">
+                        <div class="case-price"><i class="fa-solid fa-ruble-sign"></i> 280</div>
+                        <button class="case-btn">Редкий</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Operation Broken Fang Case -->
+            <div class="case-card" data-category="knife glove new">
+                <div class="case-header">
+                    <i class="fa-solid fa-box-open case-icon"></i>
+                </div>
+                <div class="case-info">
+                    <div class="case-name">Broken Fang Case <span>2025</span></div>
+                    <div class="case-details">
+                        <span><i class="fa-regular fa-calendar"></i> 2025</span>
+                        <span><i class="fa-regular fa-gem"></i> + перчатки</span>
+                    </div>
+                    <div class="knife-chance">
+                        <i class="fa-solid fa-kitchen-set"></i> Шанс ножа: <span class="chance-value">~0.26%</span>
+                    </div>
+                    <div class="case-footer">
+                        <div class="case-price"><i class="fa-solid fa-ruble-sign"></i> 320</div>
+                        <button class="case-btn">Топ</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Snakebite Case -->
+            <div class="case-card" data-category="knife glove">
+                <div class="case-header">
+                    <i class="fa-solid fa-box-open case-icon"></i>
+                </div>
+                <div class="case-info">
+                    <div class="case-name">Snakebite Case <span>2021</span></div>
+                    <div class="case-details">
+                        <span><i class="fa-regular fa-calendar"></i> 2021</span>
+                        <span><i class="fa-regular fa-gem"></i> + перчатки</span>
+                    </div>
+                    <div class="knife-chance">
+                        <i class="fa-solid fa-kitchen-set"></i> Шанс ножа: <span class="chance-value">~0.26%</span>
+                    </div>
+                    <div class="case-footer">
+                        <div class="case-price"><i class="fa-solid fa-ruble-sign"></i> 290</div>
+                        <button class="case-btn">В коллекции</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Operation Hydra Case -->
+            <div class="case-card" data-category="knife glove rare">
+                <div class="case-header">
+                    <i class="fa-solid fa-box-open case-icon"></i>
+                </div>
+                <div class="case-info">
+                    <div class="case-name">Hydra Case <span>Редкий</span></div>
+                    <div class="case-details">
+                        <span><i class="fa-regular fa-calendar"></i> 2017</span>
+                        <span><i class="fa-regular fa-gem"></i> Перчатки</span>
+                    </div>
+                    <div class="knife-chance">
+                        <i class="fa-solid fa-kitchen-set"></i> Шанс ножа: <span class="chance-value">~0.26%</span>
+                    </div>
+                    <div class="case-footer">
+                        <div class="case-price"><i class="fa-solid fa-ruble-sign"></i> 1250</div>
+                        <button class="case-btn">Эксклюзив</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Таблица редкости -->
+        <div class="rarity-table" id="rarity">
+            <h2 class="section-title"><i class="fa-regular fa-chart-bar"></i> Шансы выпадения</h2>
+            <div class="rarity-row">
+                <div class="rarity-color knife"></div>
+                <span class="rarity-name">Ножи и перчатки</span>
+                <span class="rarity-chance">~0.26%</span>
+            </div>
+            <div class="rarity-row">
+                <div class="rarity-color covert"></div>
+                <span class="rarity-name">Тайное (Covert) — красное</span>
+                <span class="rarity-chance">~0.64%</span>
+            </div>
+            <div class="rarity-row">
+                <div class="rarity-color classified"></div>
+                <span class="rarity-name">Засекреченное (Classified) — розовое</span>
+                <span class="rarity-chance">~3.2%</span>
+            </div>
+            <div class="rarity-row">
+                <div class="rarity-color restricted"></div>
+                <span class="rarity-name">Запрещенное (Restricted) — фиолетовое</span>
+                <span class="rarity-chance">~15.98%</span>
+            </div>
+            <div class="rarity-row">
+                <div class="rarity-color mil-spec"></div>
+                <span class="rarity-name">Армейское (Mil-Spec) — синее</span>
+                <span class="rarity-chance">~79.92%</span>
+            </div>
+            <div class="rarity-row">
+                <div class="rarity-color industrial"></div>
+                <span class="rarity-name">Промышленное (Industrial) — серое</span>
+                <span class="rarity-chance">Только в наборах</span>
+            </div>
+            <div class="rarity-row">
+                <div class="rarity-color consumer"></div>
+                <span class="rarity-name">Ширпотреб (Consumer) — белое</span>
+                <span class="rarity-chance">Только в наборах</span>
+            </div>
+        </div>
+
+        <!-- Популярные ножи из кейсов -->
+        <div id="knives">
+            <h2 class="section-title"><i class="fa-solid fa-kitchen-set"></i> Топ-5 ножей из кейсов</h2>
+            <div class="knives-grid">
+                <div class="knife-card">
+                    <div class="knife-icon"><i class="fa-solid fa-kitchen-set"></i></div>
+                    <div class="knife-name">Karambit | Fade</div>
+                    <div class="knife-case">Spectrum 2 Case</div>
+                </div>
+                <div class="knife-card">
+                    <div class="knife-icon"><i class="fa-solid fa-kitchen-set"></i></div>
+                    <div class="knife-name">M9 Bayonet | Doppler</div>
+                    <div class="knife-case">Operation Riptide</div>
+                </div>
+                <div class="knife-card">
+                    <div class="knife-icon"><i class="fa-solid fa-kitchen-set"></i></div>
+                    <div class="knife-name">Butterfly | Autotronic</div>
+                    <div class="knife-case">Fracture Case</div>
+                </div>
+                <div class="knife-card">
+                    <div class="knife-icon"><i class="fa-solid fa-kitchen-set"></i></div>
+                    <div class="knife-name">Talon | Marble Fade</div>
+                    <div class="knife-case">Prisma 2</div>
+                </div>
+                <div class="knife-card">
+                    <div class="knife-icon"><i class="fa-solid fa-kitchen-set"></i></div>
+                    <div class="knife-name">Skeleton Knife | Crimson Web</div>
+                    <div class="knife-case">Dreams & Nightmares</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Симулятор открытия кейсов -->
+        <div class="simulator-section" id="simulator">
+            <h2 class="section-title" style="margin-bottom: 20px;"><i class="fa-solid fa-dice"></i> Симулятор открытия</h2>
+            <div class="simulator-box">
+                <div class="case-preview">
+                    <i class="fa-solid fa-box-open"></i>
+                </div>
+                <button class="open-btn" onclick="openCase()">
+                    <i class="fa-solid fa-key"></i> ОТКРЫТЬ КЕЙС
+                </button>
+                <div class="result-area" id="result">
+                    Нажмите кнопку, чтобы испытать удачу
+                </div>
+                <p style="color: #aaa; margin-top: 15px;">*Симуляция шансов на основе реальных данных</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Подвал -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-col">
+                <h3>CS2 Cases</h3>
+                <p>Независимый гид по контейнерам Counter-Strike 2. Актуальные цены и шансы.</p>
+            </div>
+            <div class="footer-col">
+                <h3>Кейсы</h3>
+                <ul>
+                    <li><a href="#" onclick="filterCases('knife'); return false;">С ножами</a></li>
+                    <li><a href="#" onclick="filterCases('glove'); return false;">С перчатками</a></li>
+                    <li><a href="#" onclick="filterCases('rare'); return false;">Редкие</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Ресурсы</h3>
+                <ul>
+                    <li><a href="#">Steam Market</a></li>
+                    <li><a href="#">База скинов</a></li>
+                    <li><a href="#">Калькулятор</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Права</h3>
+                <p>Все материалы используются в информационных целях.</p>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>© 2026 CS2 Case Guide | Шансы основаны на данных сообщества</p>
+        </div>
+    </footer>
+
+    <script>
+        // Фильтрация кейсов
+        function filterCases(category) {
+            const cards = document.querySelectorAll('.case-card');
+            
+            cards.forEach(card => {
+                if (category === 'all') {
+                    card.style.display = 'block';
+                } else {
+                    const categories = card.getAttribute('data-category');
+                    if (categories && categories.includes(category)) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                }
+            });
+            
+            // Обновляем активную кнопку
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            event.target.classList.add('active');
+        }
+
+        // Симулятор открытия кейса
+        function openCase() {
+            const resultDiv = document.getElementById('result');
+            const random = Math.random() * 100; // 0-100
+            
+            let result = '';
+            let color = '';
+            
+            if (random < 0.26) {
+                result = '🔥 🔥 🔥 НОЖ! 🔥 🔥 🔥';
+                color = '#ffd700';
+            } else if (random < 0.9) {
+                result = 'Тайное (Covert) — красное скины';
+                color = '#eb4b4b';
+            } else if (random < 4.1) {
+                result = 'Засекреченное (Classified) — розовое';
+                color = '#d32ce6';
+            } else if (random < 20) {
+                result = 'Запрещенное (Restricted) — фиолетовое';
+                color = '#4b69ff';
+            } else {
+                result = 'Армейское (Mil-Spec) — синее';
+                color = '#4b7d7d';
+            }
+            
+            resultDiv.innerHTML = `<span style="color: ${color}; font-weight: 700; font-size: 1.4rem;">${result}</span>`;
+            
+            // Анимация
+            resultDiv.style.transform = 'scale(1.1)';
+            setTimeout(() => {
+                resultDiv.style.transform = 'scale(1)';
+            }, 200);
+        }
+    </script>
+
+</body>
+</html>
